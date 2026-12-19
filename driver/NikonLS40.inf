@@ -1,0 +1,34 @@
+; NikonLS40.inf - Nikon LS-40 (Coolscan IV ED) USB para Windows 64 bits
+; Basado en el scanners.inf publicado en colorperfect.com.
+; Usa el driver generico de escaner USB de Microsoft (usbscan.sys, via sti.inf).
+[Version]
+Signature="$WINDOWS NT$"
+Class=Image
+ClassGUID={6bdd1fc6-810f-11d0-bec7-08002be2092f}
+Provider=%Provider%
+DriverVer=01/01/2009,1.0.0.0
+
+[Manufacturer]
+%Mfg%=Models,ntamd64
+
+[Models]
+"Nikon LS-40" = USBScanner,USB\Vid_04b0&Pid_4000
+
+[Models.ntamd64]
+"Nikon LS-40" = USBScanner,USB\Vid_04b0&Pid_4000
+
+[USBScanner]
+Include=sti.inf
+Needs=STI.USBSection
+SubClass=StillImage
+DeviceType=1
+DeviceSubType=1
+Capabilities=0
+
+[USBScanner.Services]
+Include=sti.inf
+Needs=STI.USBSection.Services
+
+[Strings]
+Provider="DIY Nikon LS-40"
+Mfg="Nikon"
